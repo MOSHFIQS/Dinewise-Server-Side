@@ -1,6 +1,5 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
-import { envVars } from "./src/config/env";
 
 export default defineConfig({
   schema: "prisma/schema",
@@ -9,6 +8,6 @@ export default defineConfig({
     seed: "npx tsx src/db/seedCat.ts",
   },
   datasource: {
-    url: envVars.DATABASE_URL,
+    url: process.env.DATABASE_URL || "postgresql://dummy:dummy@localhost:5432/dummy",
   },
 });
